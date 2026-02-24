@@ -1,0 +1,27 @@
+package org.example.controller;
+
+import org.example.service.UserService;
+import org.springframework.stereotype.Controller;
+
+import java.util.List;
+
+@Controller
+public class UserController {
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    private UserService userService;
+
+    public void createUser(String name) {
+        userService.addUser(name);
+        System.out.println(" User added:" + name);
+
+    }
+
+    public void listUser() {
+        List<String> users = userService.getAllUsers() ;
+        System.out.println("All Users:"  + users);
+    }
+}
